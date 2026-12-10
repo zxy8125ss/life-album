@@ -26,6 +26,7 @@ input[type=file]{display:none}input[type=range]{width:100%}#out img{width:100%;m
 @media(max-width:350px){header{padding-left:6px;padding-right:6px}header button{padding:7px 6px;font-size:13px}}
 .big{white-space:normal}#warn{background:#2c251d;color:#d2a978;font-weight:400;font-size:14px;text-align:left}[data-e]{padding:8px 4px}
 canvas.full{width:auto;height:100%;margin:0 auto}header button{padding:7px 8px}
+.view-only nav,.view-only section,.view-only [data-g=fmt]{display:none!important}.view-only header{justify-content:center}
 </style></head><body><main>
 <div class="top"><header><div data-g="fmt"><button data-v="lp">黑胶</button><button data-v="cd">CD</button></div><div data-g="side"><button data-v="front">正面</button><button data-v="song">逐首</button><button data-v="back">封底</button><button data-v="book">歌词本</button></div></header>
 <div class="view"><canvas id="cv" width="1320" height="1740"></canvas></div>
@@ -38,10 +39,10 @@ canvas.full{width:auto;height:100%;margin:0 auto}header button{padding:7px 8px}
 <section id="c"><div class="pill" data-g="story"><button data-v="songs">封底 · 年度歌单</button><button data-v="photos">内页 · 年度写真</button></div>
 <div id="songs"><label class="big">从相册挑一堆，自动排成专辑<input type="file" accept="image/*" multiple id="auto"></label><p id="msg">一首歌一张照片，最多 12 首；先保证每月一张，不够再从照片多的月份补。点 A/B 可把它翻到 B 面：没发出去的那些。</p><p>把今年最难忘的几件事写成歌单，印在唱片封底。点模板会替换现有歌单。</p><div class="cards three"><button data-p="0">文艺治愈</button><button data-p="1">打工人自嘲</button><button data-p="2">旅行与心动</button></div><label class="f">年度大事清单（<span id="count"></span>/12，左侧可拖拽排序）</label><div id="list"></div><button class="big" id="add">加一条</button></div>
 <div id="photos"><p>左页印一句给 2026 的寄语，右页放 1–4 张照片，按张数自动排版。</p><label class="f">左页 · 2026 年度寄语<small data-n="quote"></small><textarea rows="3" data-t="quote" maxlength="80"></textarea></label><label class="f">右页 · 年度写真（点照片可删除）</label><div class="ph" id="ph"></div><label class="f">单张照片时的日期<input type="text" data-t="date" maxlength="10"></label></div></section>
-<section id="d"><label class="f">勾选要导出的 3:4 套图</label><div class="row"><button class="chk" data-e="front">封面半抽碟</button><button class="chk" data-e="song">逐首内页</button><button class="chk" data-e="back">封底曲目表</button><button class="chk" data-e="book">展开歌词本</button></div><button class="big" id="warn">还没上传内页写真，歌词本右页会是空格子。点此去上传</button><button class="big" id="make">生成套图</button><button class="big" id="video">生成播放视频</button><p id="vmsg"></p><button class="big" id="share" hidden>分享到小红书 / 存到相册</button><div id="out"></div>
+<section id="d"><label class="f">勾选要导出的 3:4 套图</label><div class="row"><button class="chk" data-e="front">封面半抽碟</button><button class="chk" data-e="song">逐首内页</button><button class="chk" data-e="back">封底曲目表</button><button class="chk" data-e="book">展开歌词本</button></div><button class="big" id="warn">还没上传内页写真，歌词本右页会是空格子。点此去上传</button><button class="big" id="long">生成连续长图</button><button class="big" id="make">生成套图</button><button class="big" id="video">生成播放视频</button><p id="vmsg"></p><button class="big" id="share" hidden>分享到小红书 / 存到相册</button><div id="out"></div>
 <button class="big" id="save">导出备份文件</button><label class="big">从备份恢复<input type="file" id="file" accept=".json"></label><p>内容只存在这台手机上，删掉主屏幕图标会一起删掉，记得导出备份。图片也可以长按保存。</p></section>
 </main><script>
-const $=s=>document.querySelector(s),all=s=>document.querySelectorAll(s),cv=$('#cv'),X=cv.getContext('2d');
+const $=s=>document.querySelector(s),all=s=>document.querySelectorAll(s),cv=$('#cv');let X=cv.getContext('2d');const MAIN=X,VIEW=new URLSearchParams(location.search).get('a');
 let D={fmt:'lp',sticker:'lim',vinyl:'amber',bg:'walnut',film:true,ring:true,photos:[],title:'几千张里的这几张',artist:'YOUR NAME',sub:'2026，舍不得删的都在这儿',quote:'没拍下来的那些日子，也算数。',date:'2026.03',
 tracks:[['开年第一张，手有点抖',1],['路边那棵树突然开了',4],['热到只想躺平的下午',7],['风终于凉下来了',10],['糊掉了但舍不得删',11,'','B']]};
 const DEF=JSON.parse(JSON.stringify(D)),U={side:'front',tab:'a',story:'songs'},I={},E={front:true,song:true,back:true,book:true},C=new Map;let P=[],R=[],now=null;
@@ -145,6 +146,12 @@ $('#msg').textContent=`排好了 ${out.length} 首。`+(undated?`其中 ${undate
 $('#add').onclick=()=>{D.tracks.push(['',12]);persist();list();ui()};
 $('#make').onclick=async()=>{if(playing)toggle();files=[];$('#out').innerHTML='';const jobs=['front','song','back','book'].filter(k=>E[k]).flatMap(k=>k=='song'?songs().map((_,n)=>[k,n]):[[k,0]]);let no=0;for(const[s,n]of jobs){page=n;draw(s);const url=cv.toDataURL('image/jpeg',.92),i=new Image;i.src=url;i.alt=s;$('#out').append(i);files.push(new File([await(await fetch(url)).blob()],`2026-${String(++no).padStart(2,'0')}.jpg`,{type:'image/jpeg'}))}page=0;draw();$('#share').hidden=!(navigator.canShare&&navigator.canShare({files}))};
 $('#share').onclick=()=>navigator.share({files}).catch(()=>{});
+$('#long').onclick=()=>{if(playing)toggle();const L=songs(),H=820+L.length*1440+1100+140,k=Math.min(.75,Math.sqrt(16e6/(1320*H))),c=document.createElement('canvas');c.width=1320*k;c.height=H*k;
+X=c.getContext('2d');X.scale(k,k);const col=BG[D.bg],light=D.bg=='creamy'||D.bg=='linen';X.fillStyle=col[1];X.fillRect(0,0,1320,H);X.save();X.globalAlpha=.06;X.fillStyle=X.createPattern(noise,'repeat');X.fillRect(0,0,1320,H);X.restore();
+X.fillStyle='#d2a97899';X.fillRect(52,700,5,H-1700);let y=0;const part=(top,h,fn)=>{X.save();X.translate(0,y-top);fn();X.restore();y+=h};
+part(420,820,front);L.forEach((t,n)=>{circ(54,y+60,14,'#d2a978');part(110,1440,()=>leaf(n,0))});part(280,1100,back);text(D.title+'  ·  '+D.artist+'  ·  2026',660,y+70,28,light?'#4a4239':'#aaa29a',{...mono,a:'center',w:1200});
+X=cv.getContext('2d');const url=c.toDataURL('image/jpeg',.88),i=new Image;i.src=url;i.alt='长图';$('#out').innerHTML='';$('#out').append(i);
+fetch(url).then(r=>r.blob()).then(b=>{files=[new File([b],'2026人生专辑长图.jpg',{type:'image/jpeg'})];$('#share').hidden=!(navigator.canShare&&navigator.canShare({files}))});draw()};
 $('#video').onclick=async()=>{const say=m=>$('#vmsg').textContent=m,n=songs().length;if(!n)return say('先加几首歌。');if(!window.MediaRecorder||!cv.captureStream)return say('这个浏览器录不了视频，请用屏幕录制录下“播放唱片”。');
 if(playing)toggle();const btn=$('#video');btn.disabled=true;playing=true;sound();const dest=ac.createMediaStreamDestination();gain.connect(dest);
 const stream=cv.captureStream(30);dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t));const type=['video/mp4','video/webm'].find(t=>MediaRecorder.isTypeSupported(t)),rec=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:5e6}),parts=[];
@@ -154,6 +161,7 @@ rec.stop();await done;playing=false;sound();gain.disconnect(dest);btn.disabled=f
 const ext=type.includes('mp4')?'mp4':'webm',file=new File(parts,'2026人生专辑.'+ext,{type});say('');const v=document.createElement('video');v.src=URL.createObjectURL(file);v.controls=true;v.playsInline=true;v.style.width='100%';$('#out').innerHTML='';$('#out').append(v);files=[file];$('#share').hidden=!(navigator.canShare&&navigator.canShare({files}))};
 $('#save').onclick=()=>{const f=new File([JSON.stringify(D)],'人生专辑备份.json',{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(()=>{});return}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));a.download='人生专辑备份.json';a.click()};
 $('#file').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());if(!Array.isArray(d.tracks))throw 0;if(confirm('用备份覆盖现在的内容？')){D=d;persist();await load()}}catch{alert('这个文件不是专辑备份')}e.target.value=''};
-load();const q=indexedDB.open('life-album',1);q.onupgradeneeded=()=>q.result.createObjectStore('s');q.onsuccess=()=>{db=q.result;const g=db.transaction('s').objectStore('s').get('v2');g.onsuccess=()=>{if(g.result){D=g.result;load()}}};
+load();if(VIEW){document.body.classList.add('view-only');if(/^[\w-]+$/.test(VIEW))fetch(`share/${VIEW}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(async d=>{D=d;await load();U.side='front';ui()}).catch(()=>alert('这张专辑打不开，链接可能已失效'))}
+const q=VIEW?{}:indexedDB.open('life-album',1);q.onupgradeneeded=()=>q.result.createObjectStore('s');q.onsuccess=()=>{db=q.result;const g=db.transaction('s').objectStore('s').get('v2');g.onsuccess=()=>{if(g.result){D=g.result;load()}}};
 if('serviceWorker'in navigator&&location.protocol!='file:'){const had=navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js');navigator.serviceWorker.addEventListener('controllerchange',()=>had&&location.reload())}
 </script></body></html>
