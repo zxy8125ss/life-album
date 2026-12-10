@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>人生专辑 2026</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-v1.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#2b1c15">
+<title>人生专辑 2026</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-v2.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#2b1c15">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#171412;color:#eee8e0;font:16px/1.5 -apple-system,"PingFang SC",sans-serif;color-scheme:dark}
 main{max-width:460px;margin:auto}button,input,select,textarea{font:16px -apple-system,"PingFang SC",sans-serif;color:inherit}
@@ -19,7 +19,7 @@ input[type=file]{display:none}input[type=range]{width:100%}#out img{width:100%;m
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}.cards.three{grid-template-columns:repeat(3,1fr)}.cards button{border-radius:14px;padding:12px 0;font-size:13px}.cards i{display:block;width:34px;height:34px;margin:0 auto 6px;border-radius:50%;border:1px solid #fff4}[data-g=bg] i{border-radius:8px}
 .cards button.on,.chk.on{background:#2f261d;border-color:#d2a978;color:#eee}.chk{border-radius:12px;font-size:14px;flex:1}.chk.on:after{content:" ✓";color:#d2a978}
 .pill{display:flex}.pill button{flex:1;border:0}
-.tr{grid-template-columns:26px minmax(0,1fr) 78px 34px}.tr button{border:0}.grip{touch-action:none;cursor:grab;align-self:center;text-align:center;color:#888}
+.tr{grid-template-columns:18px 36px minmax(0,1fr) 62px 28px 22px;gap:5px}.tr label{height:46px;border-radius:8px;background:#2c251d center/cover;display:grid;place-items:center;color:#d2a978}.tr select,.tr input[type=text]{padding:10px 6px}.tr button{border:0}.grip{touch-action:none;cursor:grab;align-self:center;text-align:center;color:#888}
 .ph{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}.ph>*{aspect-ratio:3/4;border:1px dashed #fff4;border-radius:10px;background:center/cover;display:grid;place-items:center;font-size:13px;padding:0}
 [hidden]{display:none!important}
 </style></head><body><main>
@@ -32,15 +32,15 @@ input[type=file]{display:none}input[type=range]{width:100%}#out img{width:100%;m
 <label class="f">封面限定贴纸</label><div class="row" data-g="sticker"><button data-v="lim">2026 限定</button><button data-v="first">初版发行</button><button data-v="silver">高光银标</button><button data-v="none">无贴纸</button></div></section>
 <section id="b"><div id="vy"><label class="f">黑胶碟片材质</label><div class="cards" data-g="vinyl"><button data-v="black"><i style="background:#151414"></i>经典黑胶</button><button data-v="amber"><i style="background:#b96a28"></i>琥珀透胶</button><button data-v="cream"><i style="background:#ece4d8"></i>奶白限定</button><button data-v="ink"><i style="background:#5e8a86"></i>泼墨彩胶</button></div></div><label class="f">拟物桌面背景</label><div class="cards" data-g="bg"><button data-v="walnut"><i style="background:#3d291c"></i>深胡桃木</button><button data-v="stone"><i style="background:#292a2e"></i>炭灰石材</button><button data-v="linen"><i style="background:#9c9284"></i>暖灰亚麻</button><button data-v="creamy"><i style="background:#ece4d8"></i>奶油桌面</button></div><div class="row"><button class="chk" data-c="film">塑封反光膜</button><button class="chk" data-c="ring">复古做旧环纹</button></div></section>
 <section id="c"><div class="pill" data-g="story"><button data-v="songs">封底 · 年度歌单</button><button data-v="photos">内页 · 年度写真</button></div>
-<div id="songs"><p>把今年最难忘的几件事写成歌单，印在唱片封底。点模板会替换现有歌单。</p><div class="cards three"><button data-p="0">文艺治愈</button><button data-p="1">打工人自嘲</button><button data-p="2">旅行与心动</button></div><label class="f">年度大事清单（<span id="count"></span>/8，左侧可拖拽排序）</label><div id="list"></div><button class="big" id="add">加一条</button></div>
+<div id="songs"><label class="big">从相册挑一堆，自动排成专辑<input type="file" accept="image/*" multiple id="auto"></label><p id="msg">按拍摄日期每月挑一张当一首歌。点 A/B 可把它翻到 B 面：没发出去的那些。</p><p>把今年最难忘的几件事写成歌单，印在唱片封底。点模板会替换现有歌单。</p><div class="cards three"><button data-p="0">文艺治愈</button><button data-p="1">打工人自嘲</button><button data-p="2">旅行与心动</button></div><label class="f">年度大事清单（<span id="count"></span>/12，左侧可拖拽排序）</label><div id="list"></div><button class="big" id="add">加一条</button></div>
 <div id="photos"><p>左页印一句给 2026 的寄语，右页放 1–4 张照片，按张数自动排版。</p><label class="f">左页 · 2026 年度寄语<small data-n="quote"></small><textarea rows="3" data-t="quote" maxlength="80"></textarea></label><label class="f">右页 · 年度写真（点照片可删除）</label><div class="ph" id="ph"></div><label class="f">单张照片时的日期<input type="text" data-t="date" maxlength="10"></label></div></section>
 <section id="d"><label class="f">勾选要导出的 3:4 套图</label><div class="row"><button class="chk" data-e="front">封面半抽碟</button><button class="chk" data-e="back">封底曲目表</button><button class="chk" data-e="book">展开歌词本</button></div><button class="big" id="warn">还没上传内页写真，歌词本右页会是空格子。点此去上传</button><button class="big" id="make">生成套图</button><button class="big" id="share" hidden>分享到小红书 / 存到相册</button><div id="out"></div>
 <button class="big" id="save">导出备份文件</button><label class="big">从备份恢复<input type="file" id="file" accept=".json"></label><p>内容只存在这台手机上，删掉主屏幕图标会一起删掉，记得导出备份。图片也可以长按保存。</p></section>
 </main><script>
 const $=s=>document.querySelector(s),all=s=>document.querySelectorAll(s),cv=$('#cv'),X=cv.getContext('2d');
-let D={fmt:'lp',sticker:'lim',vinyl:'amber',bg:'walnut',film:true,ring:true,photos:[],title:'SLOW BURN 2026',artist:'YOUR NAME',sub:'把这一年，压成一张可以珍藏的唱片',quote:'所有以为过不去的瞬间，回头看都成了配乐里的温柔副歌。',date:'2026.03',
-tracks:[['一月的晚风与未完待续',1],['一个人看海的周六下午',3],['深夜便利店的热美式',5],['和老友大笑到失声的夏夜',8],['学会和自己和解的秋天',10],['2026 终章 · 明年见',12]]};
-const DEF=JSON.parse(JSON.stringify(D)),U={side:'front',tab:'a',story:'songs'},I={},E={front:true,back:true,book:true};let P=[];
+let D={fmt:'lp',sticker:'lim',vinyl:'amber',bg:'walnut',film:true,ring:true,photos:[],title:'几千张里的这几张',artist:'YOUR NAME',sub:'2026，舍不得删的都在这儿',quote:'没拍下来的那些日子，也算数。',date:'2026.03',
+tracks:[['开年第一张，手有点抖',1],['路边那棵树突然开了',4],['热到只想躺平的下午',7],['风终于凉下来了',10],['糊掉了但舍不得删',11,'','B']]};
+const DEF=JSON.parse(JSON.stringify(D)),U={side:'front',tab:'a',story:'songs'},I={},E={front:true,back:true,book:true};let P=[],R=[],now=null;
 const T=[DEF.tracks,[['周一的闹钟与我不熟',1],['这个需求很简单（并不）',3],['在工位练成面不改色',5],['带薪发呆三分钟',7],['年假攒着攒着就秋天了',10],['明年一定准点下班',12]],[['第一张说走就走的车票',2],['陌生城市的一碗热汤',4],['心跳快了半拍的傍晚',6],['海风把刘海吹乱了',8],['相机里最舍不得删的那张',10],['下一站，还想和你去',12]]];let db,pull=0,spin=0,playing=false,muted=false,files=[];
 const persist=()=>db&&db.transaction('s','readwrite').objectStore('s').put(D,'v2');
 const img=src=>new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=no;i.src=src});
@@ -57,21 +57,22 @@ if(cd){const g=X.createConicGradient(0,0,0);['#dfe3e8','#b9d7ea','#e9c9e4','#f3e
 else{circ(0,0,r,{black:'#131212',amber:'#b96a28',cream:'#ece4d8',ink:'#5e8a86'}[D.vinyl]);if(D.vinyl=='ink')[[.2,.55,90,'#1f3d45'],[2.3,.7,70,'#e8e0cc'],[4,.6,100,'#24505a'],[5.2,.75,50,'#d09a5a']].forEach(([a,d,q,c])=>circ(Math.cos(a)*r*d,Math.sin(a)*r*d,q*.8,c+'cc'));X.strokeStyle=D.vinyl=='black'?'#ffffff10':'#00000018';for(let q=r*.4;q<r-6;q+=7){X.beginPath();X.arc(0,0,q,0,7);X.stroke()}}
 const l=r*(cd?.45:.35);X.save();X.beginPath();X.arc(0,0,l,0,7);X.clip();photo(I.cover,-l,-l,l*2,l*2);X.restore();text('33⅓ RPM',0,-l*.5,18,'#fff',{...mono,a:'center'});circ(0,0,cd?34:14,'#2b1c15');X.restore()}
 function front(){const x=155,y=508,s=646;X.save();X.shadowColor='#000a';X.shadowBlur=40;disc(808+pull,831,298);X.restore();
-X.save();X.shadowColor='#000b';X.shadowBlur=45;X.shadowOffsetY=18;rr(x,y,s,s,8);X.fillStyle='#222';X.fill();X.restore();X.save();rr(x,y,s,s,8);X.clip();photo(I.cover,x,y,s,s);
+X.save();X.shadowColor='#000b';X.shadowBlur=45;X.shadowOffsetY=18;rr(x,y,s,s,8);X.fillStyle='#222';X.fill();X.restore();X.save();rr(x,y,s,s,8);X.clip();photo(now?now[1]:I.cover,x,y,s,s);
 let g=X.createLinearGradient(0,y+400,0,y+s);g.addColorStop(0,'#0000');g.addColorStop(1,'#000b');X.fillStyle=g;X.fillRect(x,y+400,s,s-400);
 if(D.ring){X.strokeStyle='#ffffff1c';X.lineWidth=14;X.beginPath();X.arc(x+s/2,y+s/2,s*.45,0,7);X.stroke()}
 if(D.film){const f=X.createLinearGradient(x,y,x+s,y+s);[[.2,'#fff0'],[.38,'#ffffff2e'],[.5,'#fff0'],[.72,'#ffffff14'],[.85,'#fff0']].forEach(a=>f.addColorStop(...a));X.fillStyle=f;X.fillRect(x,y,s,s)}
 g=X.createLinearGradient(x,0,x+40,0);g.addColorStop(0,'#0007');g.addColorStop(.4,'#fff3');g.addColorStop(1,'#fff0');X.fillStyle=g;X.fillRect(x,y,40,s);
 if(D.fmt=='cd'){X.fillStyle='#ffffff55';X.fillRect(x+40,y,5,s)}
 text(D.artist,x+35,y+50,24,'#fff',{...mono,w:420});text('2026',x+s-35,y+50,24,'#fff',{...mono,a:'right'});
-text(D.title,x+35,y+562,48,'#fff',{...serif,w:576});text(D.sub,x+35,y+605,24,'#eee',{w:576});
-const st={lim:['#bd5446','ARCHIVE','2026','LTD. ED'],first:['#c69c6f','FIRST','初版','PRESSING'],silver:['#b9bec6','HI-FI','高光','SILVER']}[D.sticker];
+text(D.title,x+35,y+562,48,'#fff',{...serif,w:576});text(now?'正在播放：'+now[0]:D.sub,x+35,y+605,24,'#eee',{w:576});
+const st={lim:['#2f6f73','ARCHIVE','2026','LTD. ED'],first:['#c69c6f','FIRST','初版','PRESSING'],silver:['#b9bec6','HI-FI','高光','SILVER']}[D.sticker];
 if(st){X.translate(x+s-92,y+140);X.rotate(.14);circ(0,0,64,st[0]);X.setLineDash([7,6]);X.strokeStyle='#fff9';X.lineWidth=2;X.beginPath();X.arc(0,0,52,0,7);X.stroke();const o={...mono,a:'center'};text(st[1],0,-20,17,'#fff',o);text(st[2],0,13,32,'#fff',{a:'center',b:1});text(st[3],0,38,15,'#fff',o)}X.restore();
 if(D.fmt=='lp'){X.save();circ(1021,572,37,'#aaa5a0');X.translate(1021,572);X.rotate(playing?.12:-.12);X.fillStyle='#e6e2dc';rr(-7,0,14,280,7);X.fill();X.translate(-5,303);X.rotate(.2);X.fillStyle='#17130f';X.strokeStyle='#a8905c';X.lineWidth=3;rr(-25,-36,50,72,7);X.fill();X.stroke();X.restore()}}
 function back(){X.save();X.shadowColor='#000b';X.shadowBlur=45;rr(160,338,1000,1000,14);X.fillStyle='#1c1a18';X.fill();X.restore();
 text('SIDE A · 2026 TRACKLIST',233,432,28,'#cfb78e',mono);text('NO.2026-001',1087,432,26,'#999',{...mono,a:'right'});X.fillStyle='#fff3';X.fillRect(233,457,854,2);X.fillRect(233,1168,854,2);
-const L=D.tracks.filter(t=>t[0].trim()),gap=Math.min(84,670/Math.max(L.length,1));
-L.forEach(([t,m],n)=>{const y=530+n*gap,p=v=>String(v).padStart(2,'0');text(p(n+1),233,y,26,'#bfa77f',mono);text(t,296,y,30,'#f4f1ec',{w:680});text(p(m)+'月',1087,y,24,'#888',{a:'right',f:'Menlo,monospace'})});
+const A=D.tracks.filter(t=>t[0].trim()&&t[3]!='B'),B=D.tracks.filter(t=>t[0].trim()&&t[3]=='B'),gap=Math.min(76,(B.length?580:660)/Math.max(A.length+B.length,1)),p=v=>String(v).padStart(2,'0');let y=520,n=0;
+const row=([t,m])=>{n++;text(p(n),233,y,26,'#bfa77f',mono);text(t,296,y,Math.min(30,gap*.66),'#f4f1ec',{w:680});text(p(m)+'月',1087,y,24,'#888',{a:'right',f:'Menlo,monospace'});y+=gap};
+A.forEach(row);if(B.length){text('SIDE B · 没发出去的那些',233,y+14,24,'#8fb3d9',mono);y+=70;B.forEach(row)}
 text('EXECUTIVE PRODUCER',233,1212,20,'#888',mono);text(D.artist+' · 2026',233,1250,28,'#f4f1ec',{...serif,w:640});X.fillStyle='#eee';rr(915,1192,172,68,5);X.fill();X.fillStyle='#111';[6,6,4,2,3,7,6,5,6].reduce((a,w,n)=>(X.fillRect(a,1202,w,48),a+w+9+(n%3)),927)}
 function book(){X.save();X.shadowColor='#000b';X.shadowBlur=45;rr(93,454,1134,771,12);X.fillStyle='#f4f0e8';X.fill();X.restore();
 const g=X.createLinearGradient(620,0,700,0);g.addColorStop(0,'#0000');g.addColorStop(.5,'#0002');g.addColorStop(1,'#0000');X.fillStyle=g;X.fillRect(620,454,80,771);
@@ -92,20 +93,21 @@ function sound(){if(!ac){ac=new(window.AudioContext||window.webkitAudioContext);
 const b=ac.createBuffer(1,ac.sampleRate*3,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()<.0004?Math.random()-.5:(Math.random()-.5)*.012;const s=ac.createBufferSource();s.buffer=b;s.loop=true;s.connect(gain);s.start()}
 gain.gain.value=muted?0:.6;let k=0;clearInterval(timer);if(!playing){ac.suspend();return}ac.resume();
 const chord=()=>[[220,277,330],[196,247,294],[175,220,262],[196,247,330]][k++%4].forEach((f,n)=>{const o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime+n*.18;o.frequency.value=f;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(.09,t+.1);v.gain.exponentialRampToValueAtTime(.001,t+2.4);o.connect(v);v.connect(gain);o.start(t);o.stop(t+2.5)});chord();timer=setInterval(chord,2400)}
-function loop(){if(!playing)return;spin+=.035;draw();requestAnimationFrame(loop)}
-function toggle(){playing=!playing;$('#play').textContent=playing?'暂停':'播放唱片';if(playing){U.side='front';ui()}sound();playing?loop():draw()}
+let t0=0;function loop(){if(!playing){now=null;draw();return}now=R.length?R[Math.floor((Date.now()-t0)/2400)%R.length]:null;spin+=.035;draw();requestAnimationFrame(loop)}
+function toggle(){playing=!playing;$('#play').textContent=playing?'暂停':'播放唱片';if(playing){U.side='front';ui()}sound();t0=Date.now();if(!playing)now=null;playing?loop():draw()}
 function ui(){all('[data-g] button').forEach(b=>{const g=b.parentNode.dataset.g;b.classList.toggle('on',(g in U?U:D)[g]==b.dataset.v)});all('section').forEach(s=>s.classList.toggle('on',s.id==U.tab));
 all('[data-c]').forEach(b=>b.classList.toggle('on',D[b.dataset.c]));all('[data-e]').forEach(b=>b.classList.toggle('on',E[b.dataset.e]));all('[data-n]').forEach(n=>{const i=$(`[data-t=${n.dataset.n}]`);n.textContent=i.value.length+'/'+i.maxLength});
 $('#songs').hidden=U.story!='songs';$('#photos').hidden=U.story!='photos';$('#vy').hidden=D.fmt=='cd';$('#warn').hidden=D.photos.length>0||!E.book;
 $('#hint').textContent={front:'左右拖动抽碟，点碟片播放',back:'封底年度歌单实时预览',book:'双页写真歌词本实时预览'}[U.side];draw()}
-function list(){const box=$('#list');box.innerHTML='';D.tracks.forEach((t,n)=>{const r=document.createElement('div');r.className='tr';r.innerHTML=`<span class="grip">⠿</span><input type="text" maxlength="18" placeholder="歌名"><select>${[...Array(12)].map((_,m)=>`<option value="${m+1}">${m+1}月</option>`).join('')}</select><button aria-label="删除">✕</button>`;
-const[h,i,s,b]=r.children;i.value=t[0];s.value=t[1];i.oninput=()=>{t[0]=i.value;U.side='back';persist();ui()};s.onchange=()=>{t[1]=+s.value;persist();draw()};b.onclick=()=>{D.tracks.splice(n,1);persist();list();ui()};
+function list(){const box=$('#list');box.innerHTML='';D.tracks.forEach((t,n)=>{const r=document.createElement('div');r.className='tr';r.innerHTML=`<span class="grip">⠿</span><label><input type="file" accept="image/*"></label><input type="text" maxlength="18" placeholder="歌名"><select>${[...Array(12)].map((_,m)=>`<option value="${m+1}">${m+1}月</option>`).join('')}</select><button aria-label="切换AB面"></button><button aria-label="删除">✕</button>`;
+const[h,l,i,s,ab,b]=r.children;const face=()=>{l.style.backgroundImage=t[2]?`url(${t[2]})`:'';if(!t[2])l.append('＋');ab.textContent=t[3]=='B'?'B':'A'};face();
+l.firstChild.onchange=async e=>{const u=e.target.files[0]&&await shrink(e.target.files[0],900);if(u){t[2]=u;persist();await load()}};ab.onclick=()=>{t[3]=t[3]=='B'?'':'B';U.side='back';persist();list();ui()};i.value=t[0];s.value=t[1];i.oninput=()=>{t[0]=i.value;U.side='back';persist();ui()};s.onchange=()=>{t[1]=+s.value;persist();draw()};b.onclick=()=>{D.tracks.splice(n,1);persist();list();ui()};
 h.onpointerdown=e=>{h.setPointerCapture(e.pointerId);r.style.opacity=.5};h.onpointermove=e=>{if(!h.hasPointerCapture(e.pointerId))return;const o=[...box.children].find(c=>{const q=c.getBoundingClientRect();return c!=r&&e.clientY>q.top&&e.clientY<q.bottom});if(o){const a=[...box.children];box.insertBefore(r,a.indexOf(o)>a.indexOf(r)?o.nextSibling:o);h.setPointerCapture(e.pointerId)}};
-r.t=t;h.onpointerup=h.onpointercancel=()=>{D.tracks=[...box.children].map(c=>c.t);U.side='back';persist();list();ui()};box.append(r)});$('#add').hidden=D.tracks.length>=8;$('#count').textContent=D.tracks.length}
+r.t=t;h.onpointerup=h.onpointercancel=()=>{D.tracks=[...box.children].map(c=>c.t);U.side='back';persist();list();ui()};box.append(r)});$('#add').hidden=D.tracks.length>=12;$('#count').textContent=D.tracks.length}
 function thumbs(){const box=$('#ph');box.innerHTML='';D.photos.forEach((u,n)=>{const b=document.createElement('button');b.style.backgroundImage=`url(${u})`;b.onclick=async()=>{if(confirm('删掉这张照片？')){D.photos.splice(n,1);persist();await load()}};box.append(b)});
 if(D.photos.length<4){const l=document.createElement('label');l.innerHTML='添加照片<input type="file" accept="image/*" multiple>';l.lastChild.onchange=async e=>{for(const f of[...e.target.files].slice(0,4-D.photos.length)){const u=await shrink(f);if(u)D.photos.push(u)}U.side='book';persist();await load()};box.append(l)}}
-async function shrink(f){const u=URL.createObjectURL(f);try{const p=await img(u),s=Math.min(1,1400/Math.max(p.width,p.height)),c=document.createElement('canvas');c.width=p.width*s;c.height=p.height*s;c.getContext('2d').drawImage(p,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.86)}catch{alert('这张照片读不出来，换一张试试')}finally{URL.revokeObjectURL(u)}}
-async function load(){D={...DEF,...D};if(D.photo){D.photos=[D.photo];delete D.photo}D.tracks=D.tracks.slice(0,8);I.cover=D.cover?await img(D.cover):null;P=await Promise.all(D.photos.map(img));all('[data-t]').forEach(i=>i.value=D[i.dataset.t]);list();thumbs();ui()}
+async function shrink(f,max=1400){const u=URL.createObjectURL(f);try{const p=await img(u),s=Math.min(1,max/Math.max(p.width,p.height)),c=document.createElement('canvas');c.width=p.width*s;c.height=p.height*s;c.getContext('2d').drawImage(p,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.86)}catch{alert('这张照片读不出来，换一张试试')}finally{URL.revokeObjectURL(u)}}
+async function load(){D={...DEF,...D};if(D.photo){D.photos=[D.photo];delete D.photo}D.tracks=D.tracks.slice(0,12);I.cover=D.cover?await img(D.cover):null;P=await Promise.all(D.photos.map(img));R=await Promise.all(D.tracks.filter(t=>t[2]).map(async t=>[t[0],await img(t[2])]));all('[data-t]').forEach(i=>i.value=D[i.dataset.t]);list();thumbs();ui()}
 all('[data-g] button').forEach(b=>b.onclick=()=>{const g=b.parentNode.dataset.g;if(g in U)U[g]=b.dataset.v;else{D[g]=b.dataset.v;U.side='front';persist()}if(g=='side'&&playing&&U.side!='front')toggle();ui()});
 all('[data-t]').forEach(i=>i.oninput=()=>{const k=i.dataset.t;D[k]=i.type=='range'?+i.value:i.value;if(k=='quote'||k=='date')U.side='book';else if(U.tab=='a')U.side='front';persist();ui()});
 all('[data-k]').forEach(i=>i.onchange=async()=>{const f=i.files[0];if(!f)return;const u=await shrink(f);if(u){D.cover=u;U.side='front';persist();await load()}i.value=''});
@@ -116,6 +118,14 @@ $('#warn').onclick=()=>{U.tab='c';U.story='photos';U.side='book';ui()};
 let x0=null,moved=0;cv.onpointerdown=e=>{x0=e.clientX-pull*cv.clientWidth/1320;moved=e.clientX};cv.onpointermove=e=>{if(x0==null||U.side!='front')return;pull=Math.max(-120,Math.min(180,(e.clientX-x0)*1320/cv.clientWidth));draw()};
 cv.onpointerup=e=>{x0=null;if(Math.abs(e.clientX-moved)<6&&U.side=='front'){const r=cv.getBoundingClientRect(),k=1320/r.width;if((e.clientX-r.left)*k>801)toggle()}};cv.onpointercancel=()=>x0=null;
 $('#play').onclick=toggle;$('#mute').onclick=()=>{muted=!muted;$('#mute').textContent=muted?'声音关':'声音开';if(gain)gain.gain.value=muted?0:.6};
+const NAMES=['新年的第一个镜头','春天还没睡醒','风把头发吹乱了','花开得不讲道理','傍晚走了很远的路','白天长得用不完','冰的、甜的、热的天','蝉叫得最响那阵','天忽然高了','桂花味的下班路','把外套翻出来','年末，慢一点'];
+async function taken(f){const h=new TextDecoder('latin1').decode(await f.slice(0,262144).arrayBuffer()),a=h.match(/20\d\d:[01]\d:[0-3]\d \d\d:/g);return a?a.sort()[0]:''}
+$('#auto').onchange=async e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length||!confirm('用这些照片重新排歌单？现在的歌单会被替换'))return;$('#msg').textContent='正在整理…';
+const by={},no=[];let old=0;for(const f of fs){const d=await taken(f);if(!d)no.push(f);else if(!d.startsWith('2026'))old++;else(by[+d.slice(5,7)]??=[]).push(f)}
+const picks=Object.entries(by).map(([m,a])=>[+m,a[a.length>>1]]);let undated=0;for(let m=1;m<=12&&no.length;m++)if(!by[m]){picks.push([m,no.shift()]);undated++}
+const out=[];for(const[m,f]of picks.sort((a,b)=>a[0]-b[0])){const u=await shrink(f,900);if(u)out.push([NAMES[m-1],m,u])}
+if(!out.length){$('#msg').textContent='没有挑到 2026 年的照片。';return}D.tracks=out;D.cover||=out[0][2];U.side='back';persist();await load();
+$('#msg').textContent=`排好了 ${out.length} 首。`+(undated?`其中 ${undated} 张读不到拍摄日期，月份是临时填的，请核对。`:'')+(old?`跳过 ${old} 张非 2026 年的。`:'')};
 $('#add').onclick=()=>{D.tracks.push(['',12]);persist();list();ui()};
 $('#make').onclick=async()=>{if(playing)toggle();files=[];$('#out').innerHTML='';for(const s of['front','back','book'].filter(k=>E[k])){draw(s);const url=cv.toDataURL('image/jpeg',.92),i=new Image;i.src=url;i.alt=s;$('#out').append(i);files.push(new File([await(await fetch(url)).blob()],`2026-${s}.jpg`,{type:'image/jpeg'}))}draw();$('#share').hidden=!(navigator.canShare&&navigator.canShare({files}))};
 $('#share').onclick=()=>navigator.share({files}).catch(()=>{});
